@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre carte ♥</title>
+<meta name="theme-color" content="#FFF8EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600&family=Pacifico&display=swap">
+<style>
+  :root { --rose:#D93A6A; --prune:#5B2A3C; --fond:#FFF8EF; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--prune); font-family:'Fredoka',sans-serif; }
+  main { max-width:794px; margin:0 auto; padding:18px 12px 40px; }
+  header { text-align:center; }
+  .duo { font-family:'Caveat',cursive; font-weight:700; font-size:clamp(24px,5vw,32px); display:flex; justify-content:center; align-items:center; gap:10px; }
+  .duo svg { width:24px; height:25px; }
+  h1 { font-family:'Pacifico',cursive; font-weight:400; color:var(--rose); font-size:clamp(40px,10vw,68px); line-height:1.2; margin:4px 0 0; }
+  #carte { display:block; width:100%; height:auto; margin-top:4px; -webkit-tap-highlight-color:transparent; }
+  .lieu, .etiquette { cursor:pointer; outline:none; }
+  .lieu:focus-visible .battement path { stroke:var(--prune); stroke-width:.5; }
+  .battement { transform-box:fill-box; transform-origin:50% 90%; animation:bat 2.6s ease-in-out infinite; }
+  .lieu:hover .battement { animation-duration:.8s; }
+  @keyframes bat { 0%,100% { transform:scale(1); } 8% { transform:scale(1.14); } 16% { transform:scale(1); } 24% { transform:scale(1.1); } 32% { transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .battement { animation:none; } }
+  #fiche { background:#fff; border:2.5px solid var(--rose); border-radius:22px; box-shadow:3px 4px 0 #F6B9CB; padding:14px 20px; margin:6px auto 0; max-width:520px; text-align:center; }
+  #fiche[hidden] { display:none; }
+  #fiche h2 { font-family:'Pacifico',cursive; font-weight:400; color:var(--rose); margin:0; font-size:28px; }
+  #fiche small { display:block; font-family:'Caveat',cursive; font-size:22px; }
+  #fiche p { margin:6px 0 0; font-size:18px; line-height:1.4; }
+  #fiche .vide { font-family:'Caveat',cursive; font-size:22px; opacity:.8; }
+  footer { text-align:center; font-family:'Caveat',cursive; font-weight:700; font-size:24px; color:var(--rose); margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="duo"><span>Lucas</span><svg viewBox="-1.15 -2.2 2.3 2.35" aria-hidden="true"><path d="M0,0 C-0.2,-0.2 -1,-0.8 -1,-1.35 C-1,-1.8 -0.65,-2.05 -0.35,-2.05 C-0.15,-2.05 0,-1.9 0,-1.7 C0,-1.9 0.15,-2.05 0.35,-2.05 C0.65,-2.05 1,-1.8 1,-1.35 C1,-0.8 0.2,-0.2 0,0Z" fill="#D93A6A"/></svg><span>Margaux</span></div>
+    <h1>Nos souvenirs</h1>
+  </header>
+  <svg id="carte" role="group" aria-label="Carte de France avec nos souvenirs"></svg>
+  <div id="fiche" hidden></div>
+  <footer id="compteur"></footer>
+</main>
+<script src="contours.js"></script>
+<script src="lieux.js"></script>
+<script src="carte.js"></script>
+</body>
+</html>
